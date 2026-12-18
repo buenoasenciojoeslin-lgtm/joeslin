@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PROYECTO ESCOLAR / UNIVERSITARIO: TIENDA DE COMPUTACIÓN
+     TECNOLOGÍAS: HTML5 + CSS3 + Angular (AngularJS)
+     ARCHIVO: index.html
+     
+     DESCRIPCIÓN PARA PRINCIPIANTES:
+     - HTML: Es la estructura o esqueleto de la página (textos, imágenes, botones).
+     - CSS: Es el diseño y los colores (archivo style.css vinculado abajo).
+     - Angular: Es la herramienta que hace la página interactiva y dinámica sin
+       necesidad de escribir código repetido.
+     ========================================================================== -->
+
+<!-- ng-app="tiendaApp": Le indica al navegador que Angular gestiona esta página -->
+<html lang="es" ng-app="tiendaApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Computadoras - CyberTech</title>
+
+    <!-- Vinculación del archivo de estilos CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Carga de Angular desde internet (CDN) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<!-- ng-controller="TiendaController": Conecta esta parte visual con la lógica del script -->
+<body ng-controller="TiendaController">
+
+    <!-- 0. VIDEO PROMOCIONAL (NUEVO): aparece al inicio de la página.
+         autoplay + muted + loop: se reproduce solo y en bucle (los navegadores exigen que
+         inicie sin sonido; el usuario puede activar el audio desde los controles). -->
+    <section class="video-promo">
+        <div class="video-promo-marco">
+            <video src="video/promo.mp4" poster="video/poster.jpg"
+                   autoplay muted loop playsinline controls preload="auto">
+                Tu navegador no soporta la reproducción de video.
+            </video>
+        </div>
+        <p class="video-promo-nota">Descubre los productos de CyberTech en 28 segundos (activa el sonido desde los controles del video).</p>
+    </section>
+
+    <!-- 1. ENCABEZADO DE LA TIENDA -->
+    <header>
+        <h1>CyberTech - Tienda de Computación</h1>
+        <p>Encuentra los mejores componentes y accesorios para tu computadora</p>
+        
+        <!-- ng-model="busqueda": Cada letra que escribas aquí filtra los productos al instante -->
+        <input type="text" 
+               class="buscador" 
+               placeholder="Buscar producto por nombre o categoría..." 
+               ng-model="busqueda">
+    </header>
+
+    <!-- 2. CONTENIDO PRINCIPAL: CATÁLOGO DE PRODUCTOS -->
+    <main>
+        <p class="contador">
+            Mostrando {{ (productos | filter:busqueda).length }} de {{ productos.length }} productos
+        </p>
+
+        <!-- Cuadrícula donde se muestran los productos -->
+        <div class="productos-grid">
+
+            <!-- ng-repeat: Esta directiva repite automáticamente este bloque por cada producto en la lista -->
+            <!-- | filter:busqueda: Aplica el filtro en vivo según lo que el usuario escribió en el buscador -->
+            <article class="tarjeta" ng-repeat="producto in productos | filter:busqueda">
+                
+                <!-- ng-src: Carga la ruta de la imagen correspondiente de forma segura -->
+                <img ng-src="{{ producto.imagen }}" alt="{{ producto.nombre }}">
+
+                <div class="info-tarjeta">
+                    <span class="categoria">{{ producto.categoria }}</span>
+                    <h3>{{ producto.nombre }}</h3>
+                    <p class="descripcion">{{ producto.descripcion }}</p>
+
+                    <div class="precio-fila">
+                        <span class="precio">${{ producto.precio }}</span>
+                        <!-- ng-click: Al presionar el botón se ejecuta la función comprar() -->
+                        <button class="btn-comprar" ng-click="comprar(producto)">Comprar</button>
+                    </div>
+                </div>
+
+            </article>
+
+        </div>
+    </main>
+
+    <!-- 3. PIE DE PÁGINA -->
+    <footer>
+        <p>&copy; 2026 CyberTech. Proyecto de Introducción a la Informática y Desarrollo Web.</p>
+    </footer>
+
+    <!-- ======================================================================
+         4. LÓGICA DE PROGRAMACIÓN CON ANGULAR
+         Aquí definimos los datos (la lista de productos) y las funciones interactivas.
+         ====================================================================== -->
+    <script>
+        // Paso A: Crear el módulo de Angular llamado "tiendaApp"
+        var app = angular.module('tiendaApp', []);
+
+        // Paso B: Crear el controlador "TiendaController" para manejar los datos de la vista
+        app.controller('TiendaController', function ($scope) {
+
+            // Variable para la barra de búsqueda (inicia vacía)
+            $scope.busqueda = '';
+
+            // Lista (Array) con los productos de computación y sus imágenes en la carpeta img/
+            $scope.productos = [
+                {
+                    nombre: 'Laptop Gamer Aurora 17',
+                    categoria: 'Laptops',
+                    precio: 2499,
+                    imagen: 'img/laptop.jpg',
+                    descripcion: 'Pantalla 240Hz, procesador Intel i9 y tarjeta gráfica RTX 4080.'
+                },
+                {
+                    nombre: 'Computadora de Escritorio Beast',
+                    categoria: 'Desktops',
+                    precio: 3899,
+                    imagen: 'img/desktop.jpg',
+                    descripcion: 'Refrigeración líquida personalizada, procesador Ryzen 9 y RTX 4090.'
+                },
+                {
+                    nombre: 'Monitor Curvo 34" UltraWide',
+                    categoria: 'Monitores',
+                    precio: 1099,
+                    imagen: 'img/monitor.jpg',
+                    descripcion: 'Pantalla curva OLED con 240Hz de refresco y colores vibrantes.'
+                },
+                {
+                    nombre: 'Teclado Mecánico Custom 75%',
+                    categoria: 'Periféricos',
+                    precio: 219,
+                    imagen: 'img/teclado.jpg',
+                    descripcion: 'Cuerpo de aluminio, perilla de volumen, switches lubricados y cable tipo aviador.'
+                },
+                {
+                    nombre: 'Auriculares Inalámbricos Hi-Fi',
+                    categoria: 'Periféricos',
+                    precio: 299,
+                    imagen: 'img/auriculares.jpg',
+                    descripcion: 'Audio espacial 3D, cancelación activa de ruido y soporte de aluminio incluido.'
+                },
+                {
+                    nombre: 'Mouse Ultraligero Fibra de Carbono',
+                    categoria: 'Periféricos',
+                    precio: 159,
+                    imagen: 'img/mouse.jpg',
+                    descripcion: 'Peso pluma de 49 gramos, sensor óptico de alta precisión y base de carga magnética.'
+                }
+            ];
+
+            // Paso C: Función sencilla que se activa al hacer clic en "Comprar"
+            $scope.comprar = function (producto) {
+                alert('¡Gracias por tu compra! Has seleccionado: ' + producto.nombre + ' por $' + producto.precio);
+            };
+
+        });
+    </script>
+
+</body>
+</html>

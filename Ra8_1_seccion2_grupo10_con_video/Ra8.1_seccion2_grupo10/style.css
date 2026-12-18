@@ -1,0 +1,212 @@
+/* ==========================================================================
+   ESTILOS CSS: TIENDA DE COMPUTACIÓN
+   Este archivo define el aspecto visual, colores y distribución de la página.
+   ========================================================================== */
+
+/* 1. RESET BÁSICO: Normaliza márgenes y define la tipografía general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 2. CUERPO DE LA PÁGINA (BODY): Fondo oscuro moderno y texto claro */
+body {
+    background-color: #0f172a; /* Azul oscuro elegante */
+    color: #f8fafc;            /* Texto casi blanco para fácil lectura */
+    line-height: 1.5;
+}
+
+/* 3. ENCABEZADO (HEADER): Título centrado y buscador */
+header {
+    background-color: #1e293b;
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 2px solid #334155;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #38bdf8; /* Azul celeste llamativo */
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+/* Campo de búsqueda interactivo */
+.buscador {
+    width: 100%;
+    max-width: 450px;
+    padding: 12px 18px;
+    border-radius: 25px;
+    border: 1px solid #475569;
+    background-color: #0f172a;
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.buscador:focus {
+    border-color: #38bdf8;
+}
+
+/* 4. CONTENEDOR PRINCIPAL: Centra el contenido en pantalla */
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Contador de productos encontrados */
+.contador {
+    color: #94a3b8;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+/* 5. CUADRÍCULA DE PRODUCTOS (GRID): Organiza las tarjetas en columnas automáticas */
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* 6. TARJETA DE PRODUCTO: Cada caja individual */
+.tarjeta {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Efecto al pasar el cursor sobre la tarjeta */
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    border-color: #38bdf8;
+}
+
+/* Imagen del producto */
+.tarjeta img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background-color: #0f172a;
+}
+
+/* Contenido de texto dentro de la tarjeta */
+.info-tarjeta {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.categoria {
+    display: inline-block;
+    background-color: #0284c7;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    width: fit-content;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.tarjeta h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.descripcion {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+/* Pie de la tarjeta: Precio y Botón */
+.precio-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #334155;
+}
+
+.precio {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.btn-comprar {
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.btn-comprar:hover {
+    background-color: #0369a1;
+}
+
+/* 7. PIE DE PÁGINA (FOOTER) */
+footer {
+    text-align: center;
+    padding: 25px;
+    background-color: #0b1120;
+    color: #64748b;
+    font-size: 0.85rem;
+    margin-top: 50px;
+    border-top: 1px solid #1e293b;
+}
+
+/* ==========================================================================
+   8. VIDEO PROMOCIONAL (NUEVO): se muestra al inicio de la página
+   ========================================================================== */
+.video-promo {
+    background: radial-gradient(circle at 50% 0%, #1e293b 0%, #0b1120 70%);
+    padding: 30px 20px 40px;
+    text-align: center;
+    border-bottom: 2px solid #334155;
+}
+
+.video-promo-marco {
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid #38bdf8;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.45), 0 20px 50px rgba(0, 0, 0, 0.6);
+    background-color: #000;
+}
+
+.video-promo video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.video-promo-nota {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin-top: 14px;
+}
